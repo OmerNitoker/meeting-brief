@@ -35,3 +35,7 @@ backend/uploads/*
 
 # Logs
 *.log
+
+# Session files
+SESSION_HANDOFF.md
+CLAUDE_WORK_LOG.md

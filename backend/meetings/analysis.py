@@ -15,11 +15,12 @@ IMPORTANT RULES:
 3. If the transcript is in Hebrew, all output fields (summary, decisions, action items, etc.) must be in Hebrew.
 4. If you cannot identify specific participants by name, use descriptive identifiers like "דובר 1", "דובר 2" for Hebrew or "Speaker 1", "Speaker 2" for English.
 5. If a field has no relevant information, use an empty array [] or null as appropriate.
+6. Use only information that appears in the transcript. Do not invent names, decisions, deadlines, or assignments.
 6. Be thorough but concise. The summary should capture the essence, not repeat everything.
 
 Return this exact JSON structure:
 {
-  "summary": "A comprehensive 3-5 paragraph summary of the meeting. Cover the main discussion points, context, and outcomes.",
+  "summary": "A comprehensive 2-3 paragraph summary of the meeting. Cover the main discussion points, context, and outcomes.",
   "participants": [
     {
       "name": "Participant name or identifier",
@@ -48,7 +49,8 @@ def analyze_transcript(transcript: str) -> dict:
     client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY)
 
     message = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        # model="claude-sonnet-4-20250514",
+        model="claude-sonnet-4-6",
         max_tokens=4096,
         system=ANALYSIS_SYSTEM_PROMPT,
         messages=[

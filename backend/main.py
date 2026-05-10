@@ -21,9 +21,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Meeting Brief API", version="1.0.0", lifespan=lifespan)
 
+
+is_dev = "localhost" in settings.FRONTEND_URL or "127.0.0.1" in settings.FRONTEND_URL
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
+    allow_origins=[] if is_dev else [settings.FRONTEND_URL],
+    allow_origin_regex=r"http://localhost:\d+|http://127\.0\.0\.1:\d+" if is_dev else None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

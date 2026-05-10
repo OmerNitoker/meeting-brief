@@ -1,33 +1,53 @@
 import type { MeetingStatus as Status } from "../types";
 
-const statusConfig: Record<Status, { label: string; className: string }> = {
+const statusConfig: Record<Status, { label: string; color: string; bg: string; dot?: boolean }> = {
   transcribing: {
-    label: "Transcribing...",
-    className: "bg-yellow-100 text-yellow-800",
+    label: "Transcribing",
+    color: "#1D4ED8",
+    bg: "#DBEAFE",
+    dot: true,
   },
   analyzing: {
-    label: "Analyzing...",
-    className: "bg-blue-100 text-blue-800",
+    label: "Analyzing",
+    color: "#6D28D9",
+    bg: "#EDE9FE",
+    dot: true,
   },
   completed: {
     label: "Completed",
-    className: "bg-green-100 text-green-800",
+    color: "#065F46",
+    bg: "#D1FAE5",
   },
   error: {
     label: "Error",
-    className: "bg-red-100 text-red-800",
+    color: "#991B1B",
+    bg: "#FEE2E2",
   },
 };
 
 export default function MeetingStatusBadge({ status }: { status: Status }) {
-  const config = statusConfig[status] || statusConfig.error;
+  const config = statusConfig[status] ?? statusConfig.error;
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.className}`}
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
+      style={{ color: config.color, background: config.bg }}
     >
-      {(status === "transcribing" || status === "analyzing") && (
-        <span className="animate-spin mr-1.5 h-3 w-3 border-2 border-current border-t-transparent rounded-full" />
+      {config.dot ? (
+        <span
+          className="w-1.5 h-1.5 rounded-full animate-pulse"
+          style={{ background: config.color }}
+        />
+      ) : (
+        status === "completed" ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke={config.color} strokeWidth="2.5" className="w-3 h-3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" stroke={config.color} strokeWidth="2" className="w-3 h-3">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        )
       )}
       {config.label}
     </span>

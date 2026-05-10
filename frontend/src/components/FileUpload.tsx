@@ -37,13 +37,28 @@ export default function FileUpload({ onFileSelect, disabled }: FileUploadProps) 
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       onClick={() => !disabled && inputRef.current?.click()}
-      className={`border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-colors ${
-        disabled
-          ? "border-gray-200 bg-gray-50 cursor-not-allowed"
+      className="rounded-2xl p-10 sm:p-14 text-center border-2 border-dashed transition-all"
+      style={{
+        borderColor: disabled ? "#E2E8F0" : dragging ? "#2563EB" : "#CBD5E1",
+        background: disabled
+          ? "#F8FAFC"
           : dragging
-          ? "border-blue-500 bg-blue-50"
-          : "border-gray-300 hover:border-blue-400 hover:bg-gray-50"
-      }`}
+          ? "rgba(37,99,235,0.04)"
+          : "#fff",
+        cursor: disabled ? "not-allowed" : "pointer",
+      }}
+      onMouseEnter={e => {
+        if (!disabled && !dragging) {
+          e.currentTarget.style.borderColor = "#93C5FD";
+          e.currentTarget.style.background = "rgba(37,99,235,0.02)";
+        }
+      }}
+      onMouseLeave={e => {
+        if (!disabled && !dragging) {
+          e.currentTarget.style.borderColor = "#CBD5E1";
+          e.currentTarget.style.background = "#fff";
+        }
+      }}
     >
       <input
         ref={inputRef}
@@ -53,12 +68,37 @@ export default function FileUpload({ onFileSelect, disabled }: FileUploadProps) 
         className="hidden"
         disabled={disabled}
       />
-      <div className="text-4xl mb-4">🎙️</div>
-      <p className="text-lg font-medium text-gray-700">
-        {dragging ? "Drop your file here" : "Drag & drop an audio file here"}
+
+      {/* Icon */}
+      <div
+        className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-transform"
+        style={{
+          background: dragging
+            ? "linear-gradient(135deg, #DBEAFE, #EFF6FF)"
+            : "linear-gradient(135deg, #F1F5F9, #E2E8F0)",
+          transform: dragging ? "scale(1.05)" : "scale(1)",
+        }}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={dragging ? "#2563EB" : "#94A3B8"}
+          strokeWidth="1.5"
+          className="w-8 h-8 transition-colors"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+
+      <p className="font-semibold mb-1" style={{ color: dragging ? "#1D4ED8" : "#0F2040" }}>
+        {dragging ? "Drop it like it's hot!" : "Drag & drop your audio file"}
       </p>
-      <p className="text-sm text-gray-400 mt-2">
-        or click to browse — MP3, WAV, M4A, WebM, OGG (max 50MB)
+      <p className="text-sm" style={{ color: "#94A3B8" }}>
+        or{" "}
+        <span style={{ color: "#2563EB", fontWeight: 600 }}>browse files</span>
+        {" "}— MP3, WAV, M4A, WebM, OGG (max 50MB)
       </p>
     </div>
   );
