@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import connect_db, close_db
 from auth.router import router as auth_router
+from meetings.router import router as meetings_router
 
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 
@@ -29,6 +30,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(meetings_router)
 
 
 @app.get("/health")
