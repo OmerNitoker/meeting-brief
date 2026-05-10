@@ -18,9 +18,10 @@ dist/
 .env
 .env.local
 
-# IDE
+# IDE & tools
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 
