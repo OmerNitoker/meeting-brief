@@ -1,7 +1,10 @@
 import { useNavigate } from "react-router-dom";
+import { useMeetingsList } from "../hooks/useMeetings";
+import MeetingCard from "../components/MeetingCard";
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const { meetings, loading } = useMeetingsList();
 
   return (
     <div>
@@ -14,10 +17,25 @@ export default function DashboardPage() {
           + Upload Meeting
         </button>
       </div>
-      <div className="text-center py-16 text-gray-400">
-        <p className="text-lg mb-2">No meetings yet</p>
-        <p className="text-sm">Upload your first meeting recording to get started</p>
-      </div>
+
+      {loading ? (
+        <div className="flex justify-center py-16">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900" />
+        </div>
+      ) : meetings.length === 0 ? (
+        <div className="text-center py-16 text-gray-400">
+          <p className="text-lg mb-2">No meetings yet</p>
+          <p className="text-sm">
+            Upload your first meeting recording to get started
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {meetings.map((m) => (
+            <MeetingCard key={m.id} meeting={m} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
